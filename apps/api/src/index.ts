@@ -1,17 +1,11 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { zValidator } from '@hono/zod-validator';
+import type { TodoRow, Todo } from '../types';
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
 
-type TodoRow = {
-  id: number;
-  title: string;
-  completed: number;
-  created_at: string;
-};
-
-const toTodoResponse = (row: TodoRow) => ({
+const toTodoResponse = (row: TodoRow): Todo => ({
   ...row,
   completed: row.completed === 1,
 });
