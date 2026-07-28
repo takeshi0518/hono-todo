@@ -2,8 +2,16 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { zValidator } from '@hono/zod-validator';
 import type { TodoRow, Todo } from '../types';
+import { cors } from 'hono/cors';
 
 const app = new Hono<{ Bindings: CloudflareBindings }>();
+
+app.use(
+  '/*',
+  cors({
+    origin: 'http://localhost:5173',
+  })
+);
 
 const toTodoResponse = (row: TodoRow): Todo => ({
   ...row,
