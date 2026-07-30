@@ -12,7 +12,7 @@ export async function getTodosList(): Promise<Todo[]> {
   return response.json();
 }
 
-export async function addTodo(title: string): Promise<void> {
+export async function addTodo(title: string): Promise<Todo> {
   const response = await fetch(`${url}/todos`, {
     method: 'POST',
     headers: {
@@ -24,4 +24,6 @@ export async function addTodo(title: string): Promise<void> {
   if (!response.ok) {
     throw new Error(`todoの登録に失敗しました: ${response.status}`);
   }
+
+  return response.json();
 }
