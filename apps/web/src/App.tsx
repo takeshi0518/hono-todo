@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { addTodo, getTodosList } from './api/todos';
 import type { Todo } from '../../api/types';
 import TodoForm from './components/todo-form';
+import TodoList from './components/todo-list';
 
 function App() {
   const [todos, setTodos] = useState<Todo[]>([]);
@@ -45,17 +46,8 @@ function App() {
       <div>
         <h1>Hono Todo</h1>
         <TodoForm isSubmit={isSubmit} onSubmit={handleAddTodo} />
-        {isLoading && <p>ローディング中...</p>}
-        {error && <div>{error}</div>}
         {submitError && <div>{submitError}</div>}
-        {!isLoading && !error && todos.length === 0 && (
-          <div>表示できるtodoがありません</div>
-        )}
-        <ul>
-          {todos.map((t) => (
-            <li key={t.id}>{t.title}</li>
-          ))}
-        </ul>
+        <TodoList todos={todos} isLoading={isLoading} error={error} />
       </div>
     </div>
   );
