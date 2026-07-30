@@ -22,10 +22,10 @@ function App() {
 
     try {
       setIsSubmit(true);
-      await addTodo(todoContent);
-      const result = await getTodosList();
-      setTodos(result);
+      const newTodo = await addTodo(todoContent);
+      setTodos([...todos, newTodo]);
       setTodoContent('');
+      setSubmitError(null);
     } catch (err) {
       console.error(err);
       setSubmitError('todoの登録に失敗しました');
