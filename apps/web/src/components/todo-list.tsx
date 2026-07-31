@@ -3,12 +3,16 @@ import type { Todo } from '../../../api/types';
 type TodoListProps = {
   todos: Todo[];
   isLoading: boolean;
-  error: string | null;
+  todoError: string | null;
 };
 
-export default function TodoList({ todos, isLoading, error }: TodoListProps) {
+export default function TodoList({
+  todos,
+  isLoading,
+  todoError,
+}: TodoListProps) {
   if (isLoading) return <p>ローディング中...</p>;
-  if (error) return <div>{error}</div>;
+  if (todoError) return <div>{todoError}</div>;
   if (todos.length === 0) return <div>表示できるtodoがありません</div>;
 
   return (

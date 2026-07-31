@@ -1,0 +1,49 @@
+import { useEffect, useState } from 'react';
+import { addTodo, getTodosList } from '../api/todos';
+import type { Todo } from '../../../api/types';
+
+export function useTodos() {
+  const [todos, setTodos] = useState<Todo[]>([]);
+  const [todoError, setTodoError] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSubmit, setIsSubmit] = useState(false);
+
+  useEffect(() => {
+    async function fetchTodo() {
+      try {
+        const result = await getTodosList();
+        setTodos(result);
+      } catch (err) {
+        console.error(err);
+        setTodoError('todoの取得に失敗しました');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    fetchTodo();
+  }, []);
+
+  const createTodo = async (title: string) => {
+    try {
+      setIsSubmit(true);
+      const newTodo = await addTodo(title);
+      setTodos((prev) => [...prev, newTodo]);
+      setSubmitError(null);
+    } catch (err) {
+      console.error(err);
+      setSubmitError('todoの登録に失敗しました');
+    } finally {
+      setIsSubmit(false);
+    }
+  };
+
+  return {
+    createTodo,
+    todos,
+    todoError,
+    isLoading,
+    isSubmit,
+    submitError,
+  };
+}
