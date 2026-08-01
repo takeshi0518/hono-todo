@@ -6,6 +6,7 @@ function App() {
   const {
     createTodo,
     removeTodo,
+    toggleTodo,
     todos,
     todoError,
     isLoading,
@@ -24,6 +25,7 @@ function App() {
           isLoading={isLoading}
           todoError={todoError}
           removeTodo={removeTodo}
+          toggleTodo={toggleTodo}
         />
       </div>
     </div>

@@ -5,6 +5,7 @@ type TodoListProps = {
   isLoading: boolean;
   todoError: string | null;
   removeTodo: (id: number) => Promise<void>;
+  toggleTodo: (id: number, completed: boolean) => Promise<void>;
 };
 
 export default function TodoList({
@@ -12,6 +13,7 @@ export default function TodoList({
   isLoading,
   todoError,
   removeTodo,
+  toggleTodo,
 }: TodoListProps) {
   if (isLoading) return <p>ローディング中...</p>;
   if (todoError) return <div>{todoError}</div>;
@@ -21,7 +23,24 @@ export default function TodoList({
     <ul>
       {todos.map((t) => (
         <li key={t.id}>
-          <span>{t.title}</span>
+          <input
+            type="checkbox"
+            checked={t.completed}
+            onChange={() => toggleTodo(t.id, !t.completed)}
+          />
+          <span
+            style={
+              t.completed
+                ? {
+                    textDecoration: 'line-through',
+                    color: 'gray',
+                    opacity: 0.8,
+                  }
+                : {}
+            }
+          >
+            {t.title}
+          </span>
           <button type="button" onClick={() => removeTodo(t.id)}>
             削除
           </button>
