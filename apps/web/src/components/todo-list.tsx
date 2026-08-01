@@ -4,12 +4,14 @@ type TodoListProps = {
   todos: Todo[];
   isLoading: boolean;
   todoError: string | null;
+  removeTodo: (id: number) => Promise<void>;
 };
 
 export default function TodoList({
   todos,
   isLoading,
   todoError,
+  removeTodo,
 }: TodoListProps) {
   if (isLoading) return <p>ローディング中...</p>;
   if (todoError) return <div>{todoError}</div>;
@@ -18,7 +20,12 @@ export default function TodoList({
   return (
     <ul>
       {todos.map((t) => (
-        <li key={t.id}>{t.title}</li>
+        <li key={t.id}>
+          <span>{t.title}</span>
+          <button type="button" onClick={() => removeTodo(t.id)}>
+            削除
+          </button>
+        </li>
       ))}
     </ul>
   );

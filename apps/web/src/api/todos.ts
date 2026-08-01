@@ -27,3 +27,9 @@ export async function addTodo(title: string): Promise<Todo> {
 
   return response.json();
 }
+
+export async function deleteTodo(id: number): Promise<void> {
+  await fetch(`${url}/todos/${id}`, {
+    method: 'DELETE',
+  });
+}

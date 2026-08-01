@@ -3,8 +3,15 @@ import TodoList from './components/todo-list';
 import { useTodos } from './hooks/use-todos';
 
 function App() {
-  const { createTodo, todos, todoError, isLoading, isSubmit, submitError } =
-    useTodos();
+  const {
+    createTodo,
+    removeTodo,
+    todos,
+    todoError,
+    isLoading,
+    isSubmit,
+    submitError,
+  } = useTodos();
 
   return (
     <div>
@@ -12,7 +19,12 @@ function App() {
         <h1>Hono Todo</h1>
         <TodoForm isSubmit={isSubmit} onSubmit={createTodo} />
         {submitError && <div>{submitError}</div>}
-        <TodoList todos={todos} isLoading={isLoading} todoError={todoError} />
+        <TodoList
+          todos={todos}
+          isLoading={isLoading}
+          todoError={todoError}
+          removeTodo={removeTodo}
+        />
       </div>
     </div>
   );

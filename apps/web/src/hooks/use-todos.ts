@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { addTodo, getTodosList } from '../api/todos';
+import { addTodo, deleteTodo, getTodosList } from '../api/todos';
 import type { Todo } from '../../../api/types';
 
 export function useTodos() {
@@ -38,8 +38,23 @@ export function useTodos() {
     }
   };
 
+  const removeTodo = async (id: number) => {
+    try {
+      setIsSubmit(true);
+      await deleteTodo(id);
+      setTodos((prev) => prev.filter((t) => t.id !== id));
+      setSubmitError(null);
+    } catch (err) {
+      console.error(err);
+      setSubmitError('todoの削除に失敗しました');
+    } finally {
+      setIsSubmit(false);
+    }
+  };
+
   return {
     createTodo,
+    removeTodo,
     todos,
     todoError,
     isLoading,
