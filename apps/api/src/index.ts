@@ -67,21 +67,26 @@ app.delete('/todos/:id', zValidator('param', todoParamSchema), async (c) => {
   return c.body(null, 204);
 });
 
-app.put('/todos/:id', zValidator('json', updateTodoSchema), async (c) => {
-  const id = c.req.param('id');
-  const { completed } = c.req.valid('json');
+app.put(
+  '/todos/:id',
+  zValidator('param', todoParamSchema),
+  zValidator('json', updateTodoSchema),
+  async (c) => {
+    const { id } = c.req.valid('param');
+    const { completed } = c.req.valid('json');
 
-  const { meta } = await c.env.DB.prepare(
-    'UPDATE todos SET completed = ? WHERE id = ?'
-  )
-    .bind(completed, id)
-    .run();
+    const { meta } = await c.env.DB.prepare(
+      'UPDATE todos SET completed = ? WHERE id = ?'
+    )
+      .bind(completed, id)
+      .run();
 
-  if (meta.changes === 0) {
-    return c.json({ error: 'todo not found' }, 404);
+    if (meta.changes === 0) {
+      return c.json({ error: 'todo not found' }, 404);
+    }
+
+    return c.body(null, 204);
   }
-
-  return c.body(null, 204);
-});
+);
 
 export default app;
