@@ -26,6 +26,10 @@ const updateTodoSchema = z.object({
   completed: z.boolean().transform((v) => (v ? 1 : 0)),
 });
 
+const todoParamSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
 app.get('/todos', async (c) => {
   const { results } = await c.env.DB.prepare(
     'SELECT * FROM todos'
@@ -50,8 +54,8 @@ app.post('/todos', zValidator('json', createTodoSchema), async (c) => {
   return c.json(toTodoResponse(created), 201);
 });
 
-app.delete('/todos/:id', async (c) => {
-  const id = c.req.param('id');
+app.delete('/todos/:id', zValidator('param', todoParamSchema), async (c) => {
+  const { id } = c.req.valid('param');
   const { meta } = await c.env.DB.prepare('DELETE FROM todos WHERE id = ?')
     .bind(id)
     .run();
@@ -63,21 +67,26 @@ app.delete('/todos/:id', async (c) => {
   return c.body(null, 204);
 });
 
-app.put('/todos/:id', zValidator('json', updateTodoSchema), async (c) => {
-  const id = c.req.param('id');
-  const { completed } = c.req.valid('json');
+app.put(
+  '/todos/:id',
+  zValidator('param', todoParamSchema),
+  zValidator('json', updateTodoSchema),
+  async (c) => {
+    const { id } = c.req.valid('param');
+    const { completed } = c.req.valid('json');
 
-  const { meta } = await c.env.DB.prepare(
-    'UPDATE todos SET completed = ? WHERE id = ?'
-  )
-    .bind(completed, id)
-    .run();
+    const { meta } = await c.env.DB.prepare(
+      'UPDATE todos SET completed = ? WHERE id = ?'
+    )
+      .bind(completed, id)
+      .run();
 
-  if (meta.changes === 0) {
-    return c.json({ error: 'todo not found' }, 404);
+    if (meta.changes === 0) {
+      return c.json({ error: 'todo not found' }, 404);
+    }
+
+    return c.body(null, 204);
   }
-
-  return c.body(null, 204);
-});
+);
 
 export default app;
