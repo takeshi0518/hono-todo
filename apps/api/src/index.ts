@@ -26,6 +26,10 @@ const updateTodoSchema = z.object({
   completed: z.boolean().transform((v) => (v ? 1 : 0)),
 });
 
+const todoParamSchema = z.object({
+  id: z.coerce.number().int().positive(),
+});
+
 app.get('/todos', async (c) => {
   const { results } = await c.env.DB.prepare(
     'SELECT * FROM todos'
@@ -50,8 +54,8 @@ app.post('/todos', zValidator('json', createTodoSchema), async (c) => {
   return c.json(toTodoResponse(created), 201);
 });
 
-app.delete('/todos/:id', async (c) => {
-  const id = c.req.param('id');
+app.delete('/todos/:id', zValidator('param', todoParamSchema), async (c) => {
+  const { id } = c.req.valid('param');
   const { meta } = await c.env.DB.prepare('DELETE FROM todos WHERE id = ?')
     .bind(id)
     .run();
