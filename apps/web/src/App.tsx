@@ -15,18 +15,22 @@ function App() {
   } = useTodos();
 
   return (
-    <div>
-      <div>
-        <h1>Hono Todo</h1>
+    <div className="min-h-screen bg-gray-50">
+      <div className="mx-auto max-w-md px-4 py-8">
+        <h1 className="mb-4 text-xl font-bold text-gray-900">Hono Todo</h1>
         <TodoForm isSubmit={isSubmit} onSubmit={createTodo} />
-        {submitError && <div>{submitError}</div>}
-        <TodoList
-          todos={todos}
-          isLoading={isLoading}
-          todoError={todoError}
-          removeTodo={removeTodo}
-          toggleTodo={toggleTodo}
-        />
+        {submitError && (
+          <div className="mt-2 text-sm text-red-600">{submitError}</div>
+        )}
+        <div className="mt-4">
+          <TodoList
+            todos={todos}
+            isLoading={isLoading}
+            todoError={todoError}
+            removeTodo={removeTodo}
+            toggleTodo={toggleTodo}
+          />
+        </div>
       </div>
     </div>
   );
