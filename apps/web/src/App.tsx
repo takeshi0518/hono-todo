@@ -1,3 +1,4 @@
+import Header from './components/header';
 import TodoForm from './components/todo-form';
 import TodoList from './components/todo-list';
 import { useTodos } from './hooks/use-todos';
@@ -16,8 +17,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      <Header />
       <div className="mx-auto max-w-md px-4 py-8">
-        <h1 className="mb-4 text-xl font-bold text-gray-900">Hono Todo</h1>
         <TodoForm isSubmit={isSubmit} onSubmit={createTodo} />
         {submitError && (
           <div className="mt-2 text-sm text-red-600">{submitError}</div>
