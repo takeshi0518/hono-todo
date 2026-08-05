@@ -7,7 +7,11 @@ export function useTodos() {
   const [todoError, setTodoError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-  const [isSubmit, setIsSubmit] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState({
+    create: false,
+    delete: false,
+    toggle: false,
+  });
 
   useEffect(() => {
     async function fetchTodo() {
@@ -26,7 +30,7 @@ export function useTodos() {
 
   const createTodo = async (title: string) => {
     try {
-      setIsSubmit(true);
+      setIsSubmitting((prev) => ({ ...prev, create: true }));
       const newTodo = await addTodo(title);
       setTodos((prev) => [...prev, newTodo]);
       setSubmitError(null);
@@ -34,13 +38,13 @@ export function useTodos() {
       console.error(err);
       setSubmitError('todoの登録に失敗しました');
     } finally {
-      setIsSubmit(false);
+      setIsSubmitting((prev) => ({ ...prev, create: false }));
     }
   };
 
   const removeTodo = async (id: number) => {
     try {
-      setIsSubmit(true);
+      setIsSubmitting((prev) => ({ ...prev, delete: true }));
       await deleteTodo(id);
       setTodos((prev) => prev.filter((t) => t.id !== id));
       setSubmitError(null);
@@ -48,13 +52,13 @@ export function useTodos() {
       console.error(err);
       setSubmitError('todoの削除に失敗しました');
     } finally {
-      setIsSubmit(false);
+      setIsSubmitting((prev) => ({ ...prev, delete: false }));
     }
   };
 
   const toggleTodo = async (id: number, completed: boolean) => {
     try {
-      setIsSubmit(true);
+      setIsSubmitting((prev) => ({ ...prev, toggle: true }));
       await updateTodo(id, completed);
       setTodos((prev) =>
         prev.map((t) => (t.id === id ? { ...t, completed } : t))
@@ -64,7 +68,7 @@ export function useTodos() {
       console.error(err);
       setSubmitError('todoの更新に失敗しました');
     } finally {
-      setIsSubmit(false);
+      setIsSubmitting((prev) => ({ ...prev, toggle: false }));
     }
   };
 
@@ -75,7 +79,7 @@ export function useTodos() {
     todos,
     todoError,
     isLoading,
-    isSubmit,
+    isSubmitting,
     submitError,
   };
 }
