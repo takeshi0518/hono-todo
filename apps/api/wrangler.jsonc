@@ -11,13 +11,13 @@
       "database_name": "hono-todo-db",
       "database_id": "6b6bd1c1-61c7-4cd1-8feb-b52bed481a83"
     }
-  ]
+  ],
+  "vars": {
+    "CORS_ORIGIN": "" //本番URL.フロントデプロイ後に確定
+  }
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],
-  // "vars": {
-  //   "MY_VAR": "my-variable"
-  // },
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
