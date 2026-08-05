@@ -15,33 +15,38 @@ export default function TodoList({
   removeTodo,
   toggleTodo,
 }: TodoListProps) {
-  if (isLoading) return <p>ローディング中...</p>;
-  if (todoError) return <div>{todoError}</div>;
-  if (todos.length === 0) return <div>表示できるtodoがありません</div>;
+  if (isLoading) return <p className="text-sm text-gray-500">ローディング中...</p>;
+  if (todoError) return <div className="text-sm text-red-600">{todoError}</div>;
+  if (todos.length === 0)
+    return <div className="text-sm text-gray-500">表示できるtodoがありません</div>;
 
   return (
-    <ul>
+    <ul className="flex flex-col gap-2">
       {todos.map((t) => (
-        <li key={t.id}>
+        <li
+          key={t.id}
+          className="flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2"
+        >
           <input
             type="checkbox"
             checked={t.completed}
             onChange={() => toggleTodo(t.id, !t.completed)}
+            className="accent-blue-600"
           />
           <span
-            style={
+            className={
               t.completed
-                ? {
-                    textDecoration: 'line-through',
-                    color: 'gray',
-                    opacity: 0.8,
-                  }
-                : {}
+                ? 'flex-1 text-sm text-gray-400 line-through'
+                : 'flex-1 text-sm text-gray-900'
             }
           >
             {t.title}
           </span>
-          <button type="button" onClick={() => removeTodo(t.id)}>
+          <button
+            type="button"
+            onClick={() => removeTodo(t.id)}
+            className="rounded-md px-2 py-1 text-sm text-red-600"
+          >
             削除
           </button>
         </li>
