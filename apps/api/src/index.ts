@@ -9,7 +9,9 @@ const app = new Hono<{ Bindings: CloudflareBindings }>();
 app.use(
   '/*',
   cors({
-    origin: 'http://localhost:5173',
+    origin: (origin, c) => {
+      return c.env.CORS_ORIGIN;
+    },
   })
 );
 
