@@ -11,7 +11,7 @@ function App() {
     todos,
     todoError,
     isLoading,
-    isSubmit,
+    isSubmitting,
     submitError,
   } = useTodos();
 
@@ -19,7 +19,7 @@ function App() {
     <div className="min-h-screen bg-gray-50">
       <Header />
       <div className="mx-auto max-w-md px-4 py-8">
-        <TodoForm isSubmit={isSubmit} onSubmit={createTodo} />
+        <TodoForm isSubmit={isSubmitting.create} onSubmit={createTodo} />
         {submitError && (
           <div className="mt-2 text-sm text-red-600">{submitError}</div>
         )}
