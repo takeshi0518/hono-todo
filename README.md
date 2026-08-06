@@ -1,15 +1,37 @@
 # hono-todo
 
-Hono + Cloudflare Workers + D1 で構築した Todo REST API。
+Hono + Cloudflare Workers + D1 で構築したフルスタック Todo アプリ。
 
-公開 URL: https://hono-todo-api.y-takeshi0518.workers.dev
+- フロントエンド: https://hono-todo-87n.pages.dev
+- API: https://hono-todo-api.y-takeshi0518.workers.dev
 
 ## 技術スタック
 
-- TypeScript
-- Hono (Cloudflare Workers)
+**フロントエンド**
+
+- TypeScript / React / Vite
+- Tailwind CSS
+- Cloudflare Pages
+
+**バックエンド**
+
+- TypeScript / Hono
+- Cloudflare Workers
 - D1 (SQLite)
+- Zod
+
+**共通**
+
 - npm workspaces
+
+## 構成
+
+​`
+hono-todo/
+├── apps/
+│   ├── api/   バックエンド (Hono + Workers + D1)
+│   └── web/   フロントエンド (React + Vite + Pages)
+​`
 
 ## API
 
@@ -20,53 +42,75 @@ Hono + Cloudflare Workers + D1 で構築した Todo REST API。
 | PUT    | /todos/:id | 完了状態の更新 |
 | DELETE | /todos/:id | 削除           |
 
-## 初回のみ必要なこと
-
-Cloudflare アカウントの`workers.dev`サブドメインを登録する。
-ダッシュボード（https://dash.cloudflare.com）の Workers & Pages → Account Details で確認できる。
-
-```bash
-cd apps/api
-
-# D1データベースを作成
-npx wrangler d1 create hono-todo-db
-```
-
-出力された`database_id`を`wrangler.jsonc`の`d1_databases`に記入する。
-
 ## セットアップ
 
-```bash
+​```bash
 git clone https://github.com/takeshi0518/hono-todo.git
+cd hono-todo
 
-# ルートで
+# ルートで依存をまとめてインストール
+
 npm install
+​```
 
+### バックエンド (apps/api)
+
+初回のみ、D1 データベースの作成が必要。
+
+​```bash
 cd apps/api
 
-# ローカルD1にスキーマ適用
+# D1 を作成し、出力された database_id を wrangler.jsonc に記入
+
+npx wrangler d1 create hono-todo-db
+
+# ローカル D1 にスキーマ適用
+
 npx wrangler d1 execute hono-todo-db --local --file=./schema.sql
 
-```
+# 開発サーバー起動 (http://localhost:8787)
 
-## 開発
-
-```bash
-cd apps/api
-
-# http://localhost:8787
 npm run dev
+​```
 
-```
+### フロントエンド (apps/web)
+
+​```bash
+cd apps/web
+
+# 環境変数を設定
+
+echo "VITE_API_URL=http://localhost:8787" > .env.local
+
+# 開発サーバー起動 (http://localhost:5173)
+
+npm run dev
+​```
 
 ## デプロイ
 
-```bash
+### バックエンド
+
+​```bash
 cd apps/api
 
-# リモートD1にスキーマ適用(初回のみ)
+# リモート D1 にスキーマ適用 (初回のみ)
+
 npx wrangler d1 execute hono-todo-db --remote --file=./schema.sql
 
 npm run deploy
+​```
 
-```
+### フロントエンド
+
+​```bash
+cd apps/web
+
+# 本番 API を .env.production に設定した上でビルド
+
+npm run build
+
+npx wrangler pages deploy dist
+​```
+
+デプロイ後、API 側の `wrangler.jsonc` の `CORS_ORIGIN` にフロントの本番 URL を設定して再デプロイする。
