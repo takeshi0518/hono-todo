@@ -13,7 +13,7 @@
     }
   ],
   "vars": {
-    "CORS_ORIGIN": "" //本番URL.フロントデプロイ後に確定
+    "CORS_ORIGIN": "https://hono-todo-87n.pages.dev"
   }
   // "compatibility_flags": [
   //   "nodejs_compat"
