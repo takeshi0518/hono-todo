@@ -26,12 +26,12 @@ Hono + Cloudflare Workers + D1 で構築したフルスタック Todo アプリ�
 
 ## 構成
 
-​`
+```bash
 hono-todo/
 ├── apps/
-│   ├── api/   バックエンド (Hono + Workers + D1)
-│   └── web/   フロントエンド (React + Vite + Pages)
-​`
+│ ├── api/ バックエンド (Hono + Workers + D1)
+│ └── web/ フロントエンド (React + Vite + Pages)
+```
 
 ## API
 
@@ -44,73 +44,76 @@ hono-todo/
 
 ## セットアップ
 
-​```bash
+```bash
 git clone https://github.com/takeshi0518/hono-todo.git
+
 cd hono-todo
 
 # ルートで依存をまとめてインストール
 
 npm install
-​```
+```
 
 ### バックエンド (apps/api)
 
 初回のみ、D1 データベースの作成が必要。
 
-​```bash
+```bash
 cd apps/api
 
-# D1 を作成し、出力された database_id を wrangler.jsonc に記入
+# D1 データベースを作成
+
+# 出力された database_id を wrangler.jsonc に記入
 
 npx wrangler d1 create hono-todo-db
 
-# ローカル D1 にスキーマ適用
+# ローカル D1 にスキーマを適用
 
 npx wrangler d1 execute hono-todo-db --local --file=./schema.sql
 
 # 開発サーバー起動 (http://localhost:8787)
 
 npm run dev
-​```
+```
 
 ### フロントエンド (apps/web)
 
-​```bash
-cd apps/web
-
+```bash
 # 環境変数を設定
+
+cd apps/web
 
 echo "VITE_API_URL=http://localhost:8787" > .env.local
 
 # 開発サーバー起動 (http://localhost:5173)
 
 npm run dev
-​```
+```
 
 ## デプロイ
 
 ### バックエンド
 
-​```bash
+```bash
 cd apps/api
 
-# リモート D1 にスキーマ適用 (初回のみ)
+# リモート D1 にスキーマを適用 (初回のみ)
 
 npx wrangler d1 execute hono-todo-db --remote --file=./schema.sql
 
 npm run deploy
-​```
+```
 
 ### フロントエンド
 
-​```bash
-cd apps/web
+```bash
+cd apps/api
 
-# 本番 API を .env.production に設定した上でビルド
+# リモート D1 にスキーマを適用 (初回のみ)
 
-npm run build
+npx wrangler d1 execute hono-todo-db --remote --file=./schema.sql
 
-npx wrangler pages deploy dist
-​```
+npm run deploy
+```
 
 デプロイ後、API 側の `wrangler.jsonc` の `CORS_ORIGIN` にフロントの本番 URL を設定して再デプロイする。
